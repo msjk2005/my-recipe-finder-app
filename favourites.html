@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">🍴🍲 Recipes Finder 🍲</div>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="favorites.html">❤️ Favorites</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h2>❤️ Your Favorite Recipes</h2>
+    <div id="favoritesContainer" class="cards-container"></div>
+  </section>
+
+  <script>
+    function getFavorites() {
+      return JSON.parse(localStorage.getItem("favorites")) || [];
+    }
+
+    function saveFavorites(favs) {
+      localStorage.setItem("favorites", JSON.stringify(favs));
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById("favoritesContainer");
+      const favorites = getFavorites();
+
+      if (favorites.length === 0) {
+        container.innerHTML = "<p>No favorite recipes yet.</p>";
+        return;
+      }
+
+      container.innerHTML = favorites.map(meal => `
+        <div class="card">
+          <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+          <h3>${meal.strMeal}</h3>
+          <button onclick="viewDetails('${meal.idMeal}')">View Recipe</button>
+          <button onclick="removeFavorite('${meal.idMeal}')">❌ Remove</button>
+        </div>
+      `).join("");
+    }
+
+    function viewDetails(id) {
+      window.location.href = `details.html?id=${id}`;
+    }
+
+    function removeFavorite(id) {
+      let favorites = getFavorites();
+      favorites = favorites.filter(f => f.idMeal !== id);
+      saveFavorites(favorites);
+      renderFavorites();
+    }
+
+    renderFavorites();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipes Finder App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">🍴🍲 Recipes Finder 🍲🍴</div>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="favourites.html">❤️ Favorites</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home">
+    <h1>Welcome to Recipes Finder</h1>
+    <p>Discover thousands of meals from all over the world. Search your favorite dish, explore ingredients, and save meals to your favorites for later!</p>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Search recipes...">
+      <button id="btn">🔍 Search</button>
+      <div id="suggestions"></div>
+    </div>
+
+    <!-- Featured Recipes -->
+    <h2>Featured Recipes</h2>
+    <div id="featured" class="cards-container"></div>
+  </section>
+
+  <!-- Results Section -->
+  <section id="results"></section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About</h2>
+    <p>This app uses <a href="https://www.themealdb.com" target="_blank">TheMealDB API</a> to provide recipes with detailed ingredients and instructions. Save your favorites and cook them anytime!</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

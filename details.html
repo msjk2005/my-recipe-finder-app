@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo">🍴 Recipes Finder</div>
+    <ul>
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="favorites.html">❤️ Favorites</a></li>
+    </ul>
+  </nav>
+
+  <section id="recipe-details"></section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const mealId = params.get("id");
+    const detailsDiv = document.getElementById("recipe-details");
+
+    function getFavorites() {
+      return JSON.parse(localStorage.getItem("favorites")) || [];
+    }
+
+    function saveFavorites(favs) {
+      localStorage.setItem("favorites", JSON.stringify(favs));
+    }
+
+    if (mealId) {
+      fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`)
+        .then(res => res.json())
+        .then(data => {
+          const meal = data.meals[0];
+          const favorites = getFavorites();
+          const isFav = favorites.some(f => f.idMeal === meal.idMeal);
+
+          let ingredients = "";
+          for (let i = 1; i <= 20; i++) {
+            const ing = meal[`strIngredient${i}`];
+            const measure = meal[`strMeasure${i}`];
+            if (ing && ing.trim() !== "") {
+              ingredients += `<li>${measure} ${ing}</li>`;
+            }
+          }
+
+          detailsDiv.innerHTML = `
+            <div class="recipe-details">
+              <button id="backBtn" onclick="window.history.back()">⬅ Back</button>
+              <h2>${meal.strMeal}</h2>
+              <img src="${meal.strMealThumb}" alt="${meal.strMeal}" class="details-img">
+
+              <button id="favBtn" class="fav-btn">
+                ${isFav ? "❤️ Remove from Favorites" : "🤍 Add to Favorites"}
+              </button>
+
+              <h3>Ingredients:</h3>
+              <ul>${ingredients}</ul>
+
+              <h3>Instructions:</h3>
+              <p>${meal.strInstructions}</p>
+
+              <h3>Category:</h3>
+              <p>${meal.strCategory} - ${meal.strArea}</p>
+            </div>
+          `;
+
+          document.getElementById("favBtn").addEventListener("click", () => {
+            let favs = getFavorites();
+            if (isFav) {
+              favs = favs.filter(f => f.idMeal !== meal.idMeal);
+              alert("Removed from favorites!");
+            } else {
+              favs.push(meal);
+              alert("Added to favorites!");
+            }
+            saveFavorites(favs);
+            location.reload(); // refresh button state
+          });
+        })
+        .catch(err => {
+          detailsDiv.innerHTML = "<p>Error loading recipe details.</p>";
+          console.error(err);
+        });
+    } else {
+      detailsDiv.innerHTML = "<p>No recipe selected.</p>";
+    }
+  </script>
+</body>
+</html>
